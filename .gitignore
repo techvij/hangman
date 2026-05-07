@@ -1,0 +1,11 @@
+# Claude Code per-user settings (not shared across teammates)
+.claude/settings.local.json
+
+# OS / editor cruft
+Thumbs.db
+.DS_Store
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
