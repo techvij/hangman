@@ -1,6 +1,6 @@
-# Asian Hangman
+# Word Safari 🌏
 
-A friendly, animated Hangman game for kids aged 6–12, themed entirely around Asia. Built as a single static site with no build step, no framework, and no npm dependencies — works offline by opening one HTML file.
+A friendly, animated word-guessing game for kids aged 6–12, themed entirely around Asia. Built as a single static site with no build step, no framework, and no npm dependencies — works offline by opening one HTML file.
 
 ## Quick start
 
@@ -14,9 +14,10 @@ Then open <http://localhost:8765>.
 
 ## Features
 
-- **Four word categories** — Asian Cities, Sports, Animals, Foods (~65 words total, all hardcoded in `data/words.js`)
+- **Four word categories** — Cities, Sports, Animals, Foods (all Asian-themed, ~65 words total, hardcoded in `data/words.js`)
+- **Category badge on the game screen** — kids see at a glance which category they're guessing
 - **Three difficulties** — Easy (3–5 letters, 8 chances), Medium (6–8 letters, 7 chances), Hard (9+ letters, 6 chances)
-- **Animated SVG mascot** — randomly picks one of three Asian animals each round (panda, red panda, tiger), with a continuous floating bob, mouth that morphs through smile → neutral → frown, tears that drop in as you lose chances, a happy hop on correct guesses, and a wobble on wrong ones
+- **Animated SVG mascot** — randomly picks one of three cute animals each round (panda, red panda, tiger), with a continuous floating bob, mouth that morphs through smile → neutral → frown, tears that drop in as you lose chances, a happy hop on correct guesses, and a wobble on wrong ones
 - **Synthesized sound effects** — cheerful chime on correct, gentle boop on wrong, plus win/lose jingles. No audio files — all generated via the Web Audio API. Mute toggle persists in `localStorage`
 - **Trivia card** — on win/lose, shows a real photo of the word's subject (Tokyo skyline, panda eating bamboo, sushi, etc.) pulled live from Wikipedia, plus a kid-friendly fact
 - **Hint button** — reveals one letter at the cost of one chance; auto-disables when you have only one chance left

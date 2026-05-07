@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-A kids-friendly Asian-themed Hangman game. Pure HTML/CSS/vanilla JS — no build step, no framework, no npm dependencies. All four content files load straight from disk.
+**Word Safari** — a kids-friendly word-guessing game with Asian-themed vocabulary. Pure HTML/CSS/vanilla JS — no build step, no framework, no npm dependencies. All four content files load straight from disk.
 
 ## Running the game
 

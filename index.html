@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Asian Hangman</title>
+<title>Word Safari</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -21,7 +21,7 @@
 <div id="app">
 
   <section id="menu" class="screen active">
-    <h1>Asian Hangman</h1>
+    <h1>🌏 Word Safari</h1>
     <div class="score-bar">
       <span class="score-pill">Score: <span id="score-menu">0</span></span>
       <button id="reset-score-btn" disabled>↺ Reset</button>
@@ -48,9 +48,13 @@
       <div>Score: <span id="score-game">0</span></div>
       <div id="hearts"></div>
     </div>
+    <div id="category-banner">
+      <span class="category-emoji">🐼</span>
+      <span class="category-label">Animals</span>
+    </div>
     <div id="mascot">
       <div id="mascot-bob">
-        <svg class="mascot" viewBox="0 0 200 200" id="mascot-svg" aria-label="Friendly Asian animal mascot">
+        <svg class="mascot" viewBox="0 0 200 200" id="mascot-svg" aria-label="Friendly mascot">
           <ellipse class="shadow" cx="100" cy="180" rx="55" ry="14" fill="#000" opacity="0.08"/>
 
           <g class="mascot-body" data-mascot="panda">

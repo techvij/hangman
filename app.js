@@ -26,6 +26,20 @@ const wikiCache = new Map();
 const MASCOTS = ['panda', 'red-panda', 'tiger'];
 let lastMascot = null;
 
+const CATEGORY_DISPLAY = {
+  cities:  { emoji: '🏙️', label: 'Cities' },
+  sports:  { emoji: '🥋', label: 'Sports' },
+  animals: { emoji: '🐼', label: 'Animals' },
+  foods:   { emoji: '🍜', label: 'Foods' }
+};
+
+function updateCategoryBanner() {
+  const c = CATEGORY_DISPLAY[state.category];
+  if (!c) return;
+  document.querySelector('#category-banner .category-emoji').textContent = c.emoji;
+  document.querySelector('#category-banner .category-label').textContent = c.label;
+}
+
 let audioCtx = null;
 let muted = false;
 try { muted = localStorage.getItem('hangman-muted') === 'true'; } catch (e) {}
@@ -479,6 +493,7 @@ function startRound() {
   hideEnd();
   showScreen('game');
   setMascot(pickMascot());
+  updateCategoryBanner();
   prevMouth = '';
   buildHearts();
   render();
