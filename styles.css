@@ -378,6 +378,16 @@ h2 {
 }
 .picture-frame.lost { border-color: #6f4a7d; background: linear-gradient(135deg, #ece6f5, #d6ddee); }
 .picture-frame .pic-emoji { font-size: 4.5rem; line-height: 1; }
+#picture-credit {
+  display: none;
+  margin: -4px auto 8px;
+  font-size: 0.72rem;
+  color: #999;
+  text-decoration: none;
+  text-align: center;
+  letter-spacing: 0.3px;
+}
+#picture-credit:hover { color: #6f4a7d; text-decoration: underline; }
 .picture-frame img.pic-image {
   width: 100%;
   height: 100%;

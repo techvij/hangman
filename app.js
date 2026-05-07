@@ -153,13 +153,23 @@ async function resolveImage(category, word, wikiTitle) {
   if (localFiles && localFiles.length) {
     const file = localFiles[Math.floor(Math.random() * localFiles.length)];
     const url = `images/${key}/${encodeURIComponent(file)}`;
-    if (await probeImage(url)) return url;
+    if (await probeImage(url)) return { url, source: 'local' };
   }
 
-  if (wikiCache.has(key)) return wikiCache.get(key);
-  const wiki = await fetchWikiThumb(wikiTitle || word);
-  wikiCache.set(key, wiki);
-  return wiki;
+  let wikiUrl;
+  if (wikiCache.has(key)) {
+    wikiUrl = wikiCache.get(key);
+  } else {
+    wikiUrl = await fetchWikiThumb(wikiTitle || word);
+    wikiCache.set(key, wikiUrl);
+  }
+  if (!wikiUrl) return { url: null, source: null };
+  const articleTitle = (wikiTitle || word).replace(/\s+/g, '_');
+  return {
+    url: wikiUrl,
+    source: 'wiki',
+    attributionUrl: `https://en.wikipedia.org/wiki/${encodeURIComponent(articleTitle)}`
+  };
 }
 
 let lastChancesLeft = 0;
@@ -440,11 +450,14 @@ function showEnd(won) {
   $('#end-title').textContent = won ? 'You did it!' : 'Aww, try again!';
   $('#end-word').textContent = state.word;
   $('#end-fact').textContent = state.fact;
+  const credit = $('#picture-credit');
+  credit.style.display = 'none';
+  credit.removeAttribute('href');
   $('#end-overlay').classList.add('active');
 
   const word = state.word;
-  resolveImage(state.category, word, state.wikiTitle).then(url => {
-    if (!url) return;
+  resolveImage(state.category, word, state.wikiTitle).then(result => {
+    if (!result || !result.url) return;
     if ($('#end-word').textContent !== word) return;
     if (!$('#end-overlay').classList.contains('active')) return;
     const img = new Image();
@@ -455,8 +468,12 @@ function showEnd(won) {
       img.className = 'pic-image';
       frame.innerHTML = '';
       frame.appendChild(img);
+      if (result.source === 'wiki' && result.attributionUrl) {
+        credit.href = result.attributionUrl;
+        credit.style.display = 'block';
+      }
     };
-    img.src = url;
+    img.src = result.url;
   });
 }
 

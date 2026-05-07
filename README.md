@@ -2,6 +2,8 @@
 
 A friendly, animated word-guessing game for kids aged 6–12, themed entirely around Asia. Built as a single static site with no build step, no framework, and no npm dependencies — works offline by opening one HTML file.
 
+**▶️ Play it live:** <https://techvij.github.io/hangman/>
+
 ## Quick start
 
 ```sh
@@ -90,4 +92,6 @@ See `CLAUDE.md` for the SVG geometry constraints (eye / nose / mouth coordinates
 
 ## License
 
-No license declared — feel free to fork for personal or educational use.
+[MIT](LICENSE) — free to use, modify, and share.
+
+Trivia-card photographs are loaded at runtime from Wikipedia; each photo is licensed by its respective author under the license shown on its Wikipedia source page (most are Creative Commons Attribution-ShareAlike). The end-of-round card includes a "Photo: Wikipedia ↗" link back to the source article for attribution.
